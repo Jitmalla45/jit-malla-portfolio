@@ -36,7 +36,7 @@ export default function Achievements() {
                   <p className="mt-3 leading-7 text-slate-300">{achievement.detail}</p>
                 </div>
                 {achievement.pulse && (
-                  <span className="rounded-full border border-labGold/40 bg-labGold/10 px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] text-labGold">
+                  <span className="achievement-badge">
                     {achievement.badge || "Highlight"}
                   </span>
                 )}
