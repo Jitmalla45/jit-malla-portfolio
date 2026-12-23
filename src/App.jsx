@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Navigation from "./components/Navigation.jsx";
-import SimpleEffects from "./components/SimpleEffects.jsx";
 import Memories from "./pages/Memories.jsx";
 import Hero from "./sections/Hero.jsx";
 import About from "./sections/About.jsx";
@@ -73,9 +72,8 @@ export default function App() {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen overflow-hidden bg-void text-ink selection:bg-labCyan selection:text-void">
+    <div className="portfolio-site min-h-screen overflow-hidden bg-void text-ink">
       <ScrollToTop />
-      <SimpleEffects />
       <Routes>
         <Route path="/" element={<PortfolioHome />} />
         <Route path="/memories" element={<Memories />} />

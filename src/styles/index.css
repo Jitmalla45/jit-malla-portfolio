@@ -1841,3 +1841,66 @@ body::before {
     display: none;
   }
 }
+
+/* Monochrome portfolio theme */
+.portfolio-site { background: #e5e5e5; color: #111; }
+.portfolio-nav { position: absolute; z-index: 40; top: 0; left: 0; width: 100%; }
+.portfolio-nav nav { max-width: 1280px; margin: auto; padding: 30px 5%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.portfolio-logo { color: #111; font-size: 29px; line-height: 1; font-weight: 900; letter-spacing: -.12em; }
+.portfolio-logo span { color: #777; }
+.portfolio-nav-links { display: flex; align-items: center; justify-content: flex-end; gap: clamp(16px, 2.5vw, 36px); }
+.portfolio-nav-links a { color: white; font-size: 13px; font-weight: 700; }
+.portfolio-nav-links a:hover { opacity: .7; }
+.portfolio-nav-links .nav-contact { padding: 13px 21px; border-radius: 99px; background: white; color: #111; text-transform: uppercase; font-size: 11px; }
+.portfolio-hero { position: relative; display: grid; grid-template-columns: 52% 48%; min-height: 780px; height: 100vh; max-height: 1000px; background: #d7d7d7; overflow: hidden; }
+.portfolio-hero::after { content: ""; position: absolute; inset: 0 0 0 42%; background: #080808; clip-path: polygon(17% 0, 100% 0, 100% 100%, 0 100%); }
+.hero-copy { position: relative; z-index: 2; align-self: center; width: min(100%, 640px); padding: 120px 30px 80px max(8vw, calc((100vw - 1280px)/2)); }
+.hero-greeting { font-size: clamp(24px, 2.5vw, 36px); font-weight: 700; margin-bottom: 36px; }
+.hero-copy h1 { color: #050505; font-size: clamp(54px, 6vw, 84px); line-height: 1; font-weight: 800; letter-spacing: -.055em; white-space: nowrap; }
+.hero-role { margin-top: 14px; color: #777; font-weight: 700; font-size: clamp(16px, 1.35vw, 20px); }
+.hero-description { max-width: 440px; margin-top: 28px; color: #555; font-size: 15px; line-height: 1.7; }
+.hero-socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; max-width: 430px; }
+.hero-socials a { display: grid; place-items: center; width: 45px; height: 45px; background: #c4c4c4; color: #111; box-shadow: 0 4px 6px #0002; transition: background .2s, transform .2s; }
+.hero-socials a:hover { background: white; transform: translateY(-3px); }
+.hero-actions { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.hero-actions a { border-bottom: 2px solid #111; padding-bottom: 5px; }
+.hero-portrait { position: relative; z-index: 1; align-self: end; justify-self: center; height: 78%; width: min(72%, 480px); overflow: hidden; }
+.hero-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; filter: grayscale(100%); }
+.hero-highlights { background: #191919; color: white; padding: 35px 5%; }
+.hero-highlights-inner { max-width: 1150px; margin: auto; display: flex; gap: 45px; align-items: baseline; }
+.hero-highlights-inner > p { flex: 0 0 180px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; }
+.hero-highlights-inner > div { display: flex; flex-wrap: wrap; gap: 10px 25px; color: #bdbdbd; font-size: 12px; line-height: 1.6; }
+.portfolio-site .section-shell { background: #e5e5e5; color: #111; }
+.portfolio-site .section-shell:nth-of-type(even) { background: #d8d8d8; }
+.portfolio-site .section-shell .text-white { color: #111; }
+.portfolio-site .section-shell .text-slate-300, .portfolio-site .section-shell .text-slate-400 { color: #555; }
+.portfolio-site .section-shell .text-labCyan, .portfolio-site .section-shell .text-labMint { color: #333; }
+.portfolio-site .glass-panel, .portfolio-site .research-card, .portfolio-site .project-card { background: #f0f0f0; border: 1px solid #bcbcbc; border-radius: 0; box-shadow: none; backdrop-filter: none; }
+.portfolio-site .project-card::before, .portfolio-site .research-card::before, .portfolio-site .glass-panel::before, .portfolio-site .neural-grid { display: none; }
+.portfolio-site .tag-pill { background: #ddd; color: #333; border-color: #bbb; }
+.portfolio-site .field-input { background: #f4f4f4; color: #111; border-color: #aaa; }
+.portfolio-site .primary-button, .portfolio-site .secondary-button, .portfolio-site .cv-button { background: #111; color: white; border-color: #111; box-shadow: none; }
+.portfolio-site footer { background: #161616; }
+@media (max-width: 900px) {
+  .portfolio-nav nav { padding: 24px 5%; }
+  .portfolio-nav-links { gap: 13px; }
+  .portfolio-nav-links a { font-size: 11px; }
+  .hero-copy { padding-left: 7vw; }
+}
+@media (max-width: 767px) {
+  .portfolio-nav { background: #111; }
+  .portfolio-nav nav { padding: 17px 20px; align-items: flex-start; }
+  .portfolio-logo { color: white; font-size: 25px; }
+  .portfolio-nav-links { gap: 10px 15px; flex-wrap: wrap; }
+  .portfolio-nav-links .nav-contact { padding: 7px 12px; }
+  .portfolio-hero { display: flex; flex-direction: column; height: auto; max-height: none; min-height: 0; padding-top: 80px; }
+  .portfolio-hero::after { display: none; }
+  .hero-copy { width: 100%; padding: 80px 24px 55px; }
+  .hero-greeting { margin-bottom: 24px; }
+  .hero-copy h1 { font-size: clamp(50px, 13vw, 76px); }
+  .hero-socials { margin-top: 30px; }
+  .hero-portrait { background: #111; width: 100%; height: 520px; padding: 35px 12% 0; }
+  .hero-portrait img { object-position: 50% 46%; }
+  .hero-highlights-inner { display: block; }
+  .hero-highlights-inner > p { margin-bottom: 16px; }
+}
