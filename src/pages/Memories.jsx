@@ -1,4 +1,4 @@
-import { ArrowLeft, Images, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowDownRight } from "lucide-react";
 import React from "react";
 import { Link } from "react-router-dom";
 import MemoryMarquee from "../components/MemoryMarquee.jsx";
@@ -6,83 +6,43 @@ import { memorySections } from "../data/memories.js";
 
 export default function Memories() {
   return (
-    <main className="memories-page relative min-h-screen overflow-hidden bg-lab-radial pt-6">
-      <div className="absolute inset-0 opacity-35">
-        <div className="mobile-hero-backdrop absolute inset-0" aria-hidden="true" />
-      </div>
-      <div className="scanlines absolute inset-0" />
-      <div className="neural-grid pointer-events-none absolute inset-0 opacity-35" />
-      <div className="absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-void via-void/70 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-void to-transparent" />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
-        <div className="flex min-h-16 items-center justify-between gap-4">
-          <Link to="/" className="secondary-button magnetic-target" data-magnetic>
-            <ArrowLeft size={18} />
-            Back to Portfolio
-          </Link>
-          <div className="hidden items-center gap-3 rounded-full border border-labCyan/25 bg-labCyan/10 px-4 py-2 font-mono text-xs uppercase tracking-[0.22em] text-labCyan shadow-glow backdrop-blur-xl sm:inline-flex">
-            <Sparkles size={15} />
-            Memory Archive
+    <main className="memories-page">
+      <header className="memories-header">
+        <Link to="/" className="memories-logo" aria-label="Jit Malla home">JM<span>.</span></Link>
+        <Link to="/" className="memories-back"><ArrowLeft size={17} /> Back to Portfolio</Link>
+      </header>
+      <section className="memories-intro">
+        <div className="memories-intro-inner">
+          <div>
+            <p className="memories-kicker">Personal archive <span> / </span> Jit Malla</p>
+            <h1>Personal<br /><span>Memories.</span></h1>
+            <p className="memories-description">A visual journey through school, college, university, and research life.</p>
+            <div className="memories-jump" aria-label="Jump to a memory collection">
+              {memorySections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.title} <ArrowDownRight size={14} /></a>)}
+            </div>
           </div>
+          <div className="memories-intro-mark" aria-hidden="true"><span>THE</span><strong>MEMORY<br />ARCHIVE</strong><small>Moments worth keeping.</small></div>
         </div>
-
-        <section className="relative flex items-center py-20">
-          <div className="max-w-5xl">
-            <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-labCyan/30 bg-labCyan/10 px-4 py-2 text-sm text-labCyan shadow-glow backdrop-blur-xl">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-labMint" />
-              Personal Archive
-            </div>
-            <h1 className="max-w-5xl text-balance text-5xl font-semibold leading-[0.98] text-white sm:text-7xl lg:text-8xl">
-              Personal Memories
-            </h1>
-            <p className="mt-8 max-w-3xl text-lg leading-8 text-slate-300 md:text-xl">
-              A visual journey through school, college, university, and research life.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              {memorySections.map((section) => (
-                <a
-                  key={section.id}
-                  href={`#${section.id}`}
-                  className="tag-pill transition hover:border-labCyan/50 hover:bg-labCyan/10 hover:text-white"
-                >
-                  {section.title}
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <div className="grid gap-20">
-          {memorySections.map((section, index) => (
-            <section
-              key={section.id}
-              id={section.id}
-              data-reveal
-              className="memory-section"
-            >
-              <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-                <div>
-                  <p className="mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.28em] text-labCyan">
-                    <Images size={15} />
-                    {section.eyebrow}
-                  </p>
-                  <h2 className="text-balance text-3xl font-semibold text-white md:text-5xl">
-                    {section.title}
-                  </h2>
-                  <p className="mt-4 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-                    {section.subtitle}
-                  </p>
-                </div>
-                <span className="w-fit rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] text-labMint backdrop-blur-xl">
-                  {section.items.length || "Ready"} Frames
-                </span>
+      </section>
+      <div className="memories-collections">
+        <div className="memories-collections-heading"><span>THE COLLECTION</span><span>SCROLL TO EXPLORE ↓</span></div>
+        {memorySections.map((section, index) => (
+          <section key={section.id} id={section.id} data-reveal className="memory-section">
+            <div className="memory-section-heading">
+              <div className="memory-section-number">{String(index + 1).padStart(2, "0")} /</div>
+              <div className="memory-section-copy">
+                <p className="memory-eyebrow">{section.eyebrow}</p>
+                <h2>{section.title}</h2>
+                <p className="memory-subtitle">{section.subtitle}</p>
               </div>
-              <MemoryMarquee items={section.items} reverse={index % 2 === 1} />
-            </section>
-          ))}
-        </div>
+              <span className="memory-count">{section.items.length || "Ready"} frames</span>
+            </div>
+            <MemoryMarquee items={section.items} reverse={index % 2 === 1} />
+            <p className="memory-hint">Select a photo to explore the collection <span>↗</span></p>
+          </section>
+        ))}
       </div>
+      <footer className="memories-footer"><span>JIT MALLA / PERSONAL ARCHIVE</span><Link to="/">BACK TO PORTFOLIO ↑</Link></footer>
     </main>
   );
 }
