@@ -1,6 +1,5 @@
-import { Download, FileText } from "lucide-react";
+import { ArrowDown, FileText } from "lucide-react";
 import React from "react";
-import GlassPanel from "../components/GlassPanel.jsx";
 import SectionHeader from "../components/SectionHeader.jsx";
 import { profile } from "../data/portfolio";
 
@@ -8,29 +7,19 @@ export default function Resume() {
   return (
     <section id="resume" className="section-shell">
       <SectionHeader title="Resume" />
-      <GlassPanel data-reveal className="mx-auto max-w-xl overflow-hidden p-0">
-        <div>
-          <div className="bg-white/[0.045] p-8">
-            <div className="grid h-24 w-24 place-items-center rounded-lg border border-labCyan/30 bg-labCyan/10 text-labCyan shadow-glow">
-              <FileText size={42} />
-            </div>
-            <h3 className="mt-8 text-3xl font-semibold text-white">{profile.name}</h3>
-            <p className="mt-3 text-slate-300">
-              {profile.title}
-            </p>
-            <a
-              className="cv-button mt-8"
-              href={profile.cvPath}
-              target="_blank"
-              rel="noreferrer"
-              download
-            >
-              <Download size={18} />
-              Download CV
-            </a>
-          </div>
+      <div className="resume-feature" data-reveal>
+        <div className="resume-feature-top"><span>CURRICULUM VITAE</span><span>JM / CV</span></div>
+        <div className="resume-feature-content">
+          <div className="resume-feature-icon"><FileText size={29} strokeWidth={1.5} /></div>
+          <p className="resume-feature-label">RESUME</p>
+          <h3>{profile.name}</h3>
+          <p className="resume-feature-title">{profile.title}</p>
+          <a className="resume-download" href={profile.cvPath} download>
+            Download CV <ArrowDown size={17} />
+          </a>
         </div>
-      </GlassPanel>
+        <div className="resume-feature-bottom"><span>JIT MALLA</span><span>PDF DOCUMENT ↗</span></div>
+      </div>
     </section>
   );
 }
