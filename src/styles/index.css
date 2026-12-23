@@ -1997,3 +1997,14 @@ body::before {
   .memories-page .memory-card { width: 190px; }
   .memories-footer { padding: 25px 20px; flex-wrap: wrap; }
 }
+
+/* Keep the memory filmstrip moving on touch screens when motion is allowed. */
+@media (max-width: 767px), (pointer: coarse) {
+  .memories-page .memory-track-animated {
+    animation-duration: 100s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .memories-page .memory-track-animated { animation: none !important; }
+}
