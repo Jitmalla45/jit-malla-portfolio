@@ -21,7 +21,7 @@ export default function Hero() {
         <div className="hero-copy">
           <p className="hero-greeting">Hi, I am</p>
           <h1>{profile.name}</h1>
-          <p className="hero-role">{profile.title}</p>
+          <p className="hero-role">{profile.title} at <a href="https://www.traillab.in/" target="_blank" rel="noreferrer">traillab.in ↗</a></p>
           <p className="hero-description">Exploring neuro-symbolic architectures for multimodal policy alignment, with logic-centered trust and transparency in AI.</p>
           <div className="hero-socials" aria-label="Profile links">
             {links.map(({ label, href, icon: Icon }) => (
@@ -29,7 +29,7 @@ export default function Hero() {
             ))}
             <Link to="/memories" aria-label="Personal Memories" title="Personal Memories"><Images size={21} /></Link>
           </div>
-          <div className="hero-actions"><a href="#projects">Explore Research <span>↗</span></a><Link to="/memories">Personal Memories <span>↗</span></Link></div>
+          <div className="hero-actions"><a href="#research">Explore Research <span>↗</span></a><Link to="/memories">Personal Memories <span>↗</span></Link></div>
         </div>
         <div className="hero-portrait"><img src="/images/new_jit.jpg" alt={`${profile.name} profile portrait`} fetchPriority="high" /></div>
       </section>

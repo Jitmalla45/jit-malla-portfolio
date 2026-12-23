@@ -171,17 +171,17 @@ export const achievements = [
     badge: "GATE Qualified",
   },
   {
-    title: "600+ Problems Solved on GeeksforGeeks",
+    title: "700+ Problems Solved on GeeksforGeeks",
     detail:
-      "Successfully solved over 600 coding challenges on GeeksforGeeks, building strong foundations in data structures, algorithms, recursion, greedy methods, graph theory, operating systems, databases, and computer science fundamentals.",
+      "Successfully solved over 700 coding challenges on GeeksforGeeks, building strong foundations in data structures, algorithms, recursion, greedy methods, graph theory, operating systems, databases, and computer science fundamentals.",
     pulse: true,
-    badge: "600+ GFG",
+    badge: "700+ GFG",
   },
   {
-    title: "600+ Problems Solved on LeetCode",
+    title: "700+ Problems Solved on LeetCode",
     detail:
-      "Solved more than 600 algorithmic and data structure problems on LeetCode, strengthening expertise in problem-solving, competitive programming, dynamic programming, graph algorithms, trees, and advanced coding interview concepts.",
+      "Solved more than 700 algorithmic and data structure problems on LeetCode, strengthening expertise in problem-solving, competitive programming, dynamic programming, graph algorithms, trees, and advanced coding interview concepts.",
     pulse: true,
-    badge: "600+ LeetCode",
+    badge: "700+ LeetCode",
   },
 ];

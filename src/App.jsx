@@ -1,11 +1,11 @@
 import React, { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Navigation from "./components/Navigation.jsx";
+import MotivationQuote from "./components/MotivationQuote.jsx";
 import Memories from "./pages/Memories.jsx";
 import Hero from "./sections/Hero.jsx";
 import About from "./sections/About.jsx";
 import ResearchInterests from "./sections/ResearchInterests.jsx";
-import Projects from "./sections/Projects.jsx";
 import Achievements from "./sections/Achievements.jsx";
 import Resume from "./sections/Resume.jsx";
 import Contact from "./sections/Contact.jsx";
@@ -15,11 +15,11 @@ function PortfolioHome() {
   return (
     <>
       <Navigation />
+      <MotivationQuote />
       <main>
         <Hero />
         <About />
         <ResearchInterests />
-        <Projects />
         <Achievements />
         <Resume />
         <Contact />

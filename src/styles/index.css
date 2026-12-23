@@ -1904,3 +1904,35 @@ body::before {
   .hero-highlights-inner { display: block; }
   .hero-highlights-inner > p { margin-bottom: 16px; }
 }
+
+/* First-screen refinements */
+@media (min-width: 768px) {
+  .portfolio-hero { height: calc(100svh - 175px); min-height: 590px; }
+  .hero-copy { padding-top: 100px; padding-bottom: 35px; }
+  .hero-greeting { margin-bottom: 24px; }
+  .hero-description { margin-top: 18px; }
+  .hero-socials { margin-top: 25px; }
+  .hero-portrait { height: 83%; width: min(76%, 520px); }
+  .hero-portrait img { object-position: 50% 72%; }
+}
+.hero-role a { color: #333; text-decoration: underline; text-underline-offset: 3px; }
+.hero-highlights { padding: 24px 5%; }
+.hero-highlights-inner { align-items: flex-start; }
+.hero-highlights-inner > p { font-size: 14px; line-height: 1.5; }
+.hero-highlights-inner > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 26px; color: #eee; font-size: 14px; font-weight: 500; }
+.hero-highlights-inner > div span { border-left: 2px solid #aaa; padding-left: 11px; }
+.portfolio-site .section-shell .cv-button { color: #fff; background: #111; border: 2px solid #111; }
+.portfolio-site .section-shell .cv-button:hover { background: #444; }
+.motivation-quote { position: fixed; z-index: 60; right: 24px; bottom: 24px; width: min(340px, calc(100vw - 48px)); padding: 25px 42px 23px 25px; background: #f3f3f3; color: #111; border-left: 4px solid #111; box-shadow: 0 12px 40px #0004; animation: quote-visit 10s ease both; }
+.motivation-quote > button { position: absolute; top: 12px; right: 12px; color: #555; }
+.motivation-quote > span { display: block; height: 25px; font-size: 48px; line-height: 1; font-family: Georgia, serif; }
+.motivation-quote blockquote { font-size: 15px; font-weight: 600; line-height: 1.5; }
+.motivation-quote p { margin-top: 10px; color: #666; font-size: 12px; font-weight: 700; }
+@keyframes quote-visit { 0% { opacity: 0; transform: translateY(24px); } 8%, 88% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-12px); } }
+@media (max-width: 767px) {
+  .hero-portrait { height: 440px; }
+  .hero-portrait img { object-position: 50% 70%; }
+  .hero-highlights-inner > div { grid-template-columns: 1fr; font-size: 14px; }
+  .motivation-quote { right: 16px; bottom: 16px; width: min(340px, calc(100vw - 32px)); }
+}
+@media (prefers-reduced-motion: reduce) { .motivation-quote { animation: none; } }

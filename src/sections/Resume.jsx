@@ -7,10 +7,7 @@ import { profile } from "../data/portfolio";
 export default function Resume() {
   return (
     <section id="resume" className="section-shell">
-      <SectionHeader eyebrow="Resume" title="Research profile, ready to send">
-        A polished resume panel with a download action prepared for a PDF in
-        the public folder.
-      </SectionHeader>
+      <SectionHeader title="Resume" />
       <GlassPanel data-reveal className="mx-auto max-w-5xl overflow-hidden p-0">
         <div className="grid lg:grid-cols-[.85fr_1.15fr]">
           <div className="bg-white/[0.045] p-8">
